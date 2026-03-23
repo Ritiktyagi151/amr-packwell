@@ -1,0 +1,436 @@
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Poppins:wght@400;500;600&display=swap');
+
+    :root {
+        --orange: #F15A24;
+        --orange-light: #FF7A45;
+        --orange-pale: #FFF3EE;
+        --navy: #1A2B4A;
+        --white: #ffffff;
+        --gray-line: #e8eaf0;
+        --gray-bg: #f7f8fa;
+        --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ── RESET & BASE ── */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+    }
+
+    /* ── TOP BAR ── */
+    .amr-topbar {
+        background: linear-gradient(135deg, #1A2B4A, #243660);
+        color: white;
+        font-size: 12px;
+        padding: 8px 5%;
+        position: relative;
+        z-index: 1001;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: var(--transition);
+    }
+
+    .amr-topbar-left {
+        display: flex;
+        gap: 15px;
+    }
+
+    .amr-topbar-left a {
+        color: rgba(255, 255, 255, 0.8);
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .amr-topbar-marquee {
+        flex: 1;
+        overflow: hidden;
+        margin: 0 20px;
+        white-space: nowrap;
+    }
+
+    .amr-topbar-track {
+        display: inline-flex;
+        animation: marquee 25s linear infinite;
+        gap: 30px;
+    }
+
+    @keyframes marquee {
+        from {
+            transform: translateX(0);
+        }
+
+        to {
+            transform: translateX(-50%);
+        }
+    }
+
+    /* ── MAIN HEADER ── */
+    .navbar-header {
+        background: var(--white);
+        padding: 12px 5%;
+        border-bottom: 3px solid var(--orange);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .navbar-header.scrolled {
+        padding: 8px 5%;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Logo */
+    .logo img {
+        height: 60px;
+        width: auto;
+        transition: var(--transition);
+    }
+
+    .navbar-header.scrolled .logo img {
+        height: 45px;
+    }
+
+    /* Search Bar (Responsive) */
+    .search-container {
+        flex: 1;
+        max-width: 350px;
+        margin: 0 20px;
+        position: relative;
+        display: none;
+    }
+
+    @media(min-width: 768px) {
+        .search-container {
+            display: block;
+        }
+    }
+
+    .search-container input {
+        width: 100%;
+        padding: 10px 15px 10px 40px;
+        border-radius: 25px;
+        border: 1px solid var(--gray-line);
+        background: var(--gray-bg);
+        outline: none;
+        font-size: 13px;
+    }
+
+    /* Desktop Nav */
+    .desktop-nav {
+        display: none;
+    }
+
+    @media(min-width: 1100px) {
+        .desktop-nav {
+            display: block;
+        }
+    }
+
+    .nav-list {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .nav-link {
+        text-decoration: none;
+        color: var(--navy);
+        font-weight: 600;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 14px;
+        padding: 10px 12px;
+        border-radius: 6px;
+        transition: 0.2s;
+    }
+
+    .nav-link:hover {
+        color: var(--orange);
+        background: var(--orange-pale);
+    }
+
+    /* Dropdown */
+    .has-dropdown {
+        position: relative;
+    }
+
+    .dropdown-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background: white;
+        min-width: 220px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        border-radius: 8px;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(10px);
+        transition: 0.3s;
+        border-top: 3px solid var(--orange);
+        list-style: none;
+        padding: 10px 0;
+    }
+
+    .has-dropdown:hover .dropdown-menu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .dropdown-menu a {
+        display: block;
+        padding: 10px 20px;
+        color: var(--navy);
+        text-decoration: none;
+        font-size: 13px;
+    }
+
+    .dropdown-menu a:hover {
+        background: var(--orange-pale);
+        color: var(--orange);
+    }
+
+    /* Buttons */
+    .nav-quote-btn {
+        background: var(--orange);
+        color: white !important;
+        padding: 10px 22px;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 13px;
+        text-decoration: none;
+        box-shadow: 0 4px 12px rgba(241, 90, 36, 0.2);
+        transition: 0.3s;
+        display: inline-block;
+    }
+
+    .nav-quote-btn:hover {
+        background: var(--navy);
+        transform: translateY(-2px);
+    }
+
+    /* Mobile Menu Toggle */
+    .menu-btn {
+        display: block;
+        font-size: 25px;
+        cursor: pointer;
+        color: var(--navy);
+        background: none;
+        border: none;
+    }
+
+    @media(min-width: 1100px) {
+        .menu-btn {
+            display: none;
+        }
+    }
+
+    /* ── MOBILE MENU DRAWER ── */
+    .mobile-drawer {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 85%;
+        max-width: 320px;
+        height: 100vh;
+        background: white;
+        z-index: 2000;
+        transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        overflow-y: auto;
+        box-shadow: 15px 0 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .mobile-drawer.active {
+        left: 0;
+    }
+
+    .drawer-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1999;
+        display: none;
+    }
+
+    .drawer-overlay.active {
+        display: block;
+    }
+
+    .drawer-header {
+        padding: 20px;
+        background: var(--navy);
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .drawer-content {
+        padding: 15px;
+    }
+
+    .drawer-links {
+        list-style: none;
+    }
+
+    .drawer-links li {
+        border-bottom: 1px solid var(--gray-line);
+    }
+
+    .drawer-links a,
+    .drawer-links button {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        padding: 15px 10px;
+        color: var(--navy);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 15px;
+        background: none;
+        border: none;
+        font-family: 'Montserrat';
+        text-align: left;
+    }
+
+    .mob-dropdown {
+        display: none;
+        background: #f9f9f9;
+        padding-left: 15px;
+        list-style: none;
+    }
+
+    .mob-dropdown.show {
+        display: block;
+    }
+</style>
+
+<div class="amr-topbar" id="topBar">
+    <div class="amr-topbar-left">
+        <a href="tel:+911234567890">📞 +91 12345 67890</a>
+        <a href="mailto:info@amrpackaging.com" class="hidden-xs">✉️ info@amrpackaging.com</a>
+    </div>
+    <div class="amr-topbar-marquee">
+        <div class="amr-topbar-track">
+            <span>🎉 <b>Free Delivery</b> above ₹5000 |</span>
+            <span>📦 <b>Custom Packaging</b> Solutions |</span>
+            <span>🏭 <b>ISO Certified</b> Unit |</span>
+            <span>🎉 <b>Free Delivery</b> above ₹5000 |</span>
+        </div>
+    </div>
+</div>
+
+<header class="navbar-header" id="mainHeader">
+    <a href="index.html" class="logo">
+        <img src="assets/images/logo/logo_140881.png" alt="Logo">
+    </a>
+
+    <div class="search-container">
+        <span style="position:absolute; left:15px; top:10px; color:#aaa;">🔍</span>
+        <input type="text" placeholder="Search products...">
+    </div>
+
+    <nav class="desktop-nav">
+        <ul class="nav-list">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="about-us.html" class="nav-link">About Us</a></li>
+            <li class="has-dropdown">
+                <a href="product.html" class="nav-link">Our Products ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="paper-edge-protector.html">Paper Edge Protector</a></li>
+                    <li><a href="wooden-pallets.html">Wooden Pallets</a></li>
+                    <li><a href="wooden-box-crate.html">Wooden Box / Crate</a></li>
+                    <li><a href="paper-core-pipe.html">Paper Core Pipe</a></li>
+                    <li><a href="cardboard-tray.html">Cardboard Tray</a></li>
+                    <li><a href="paper-angle-board.html">Paper Angle Board</a></li>
+                </ul>
+            </li>
+            <li><a href="blogs.html" class="nav-link">Blogs</a></li>
+            <li><a href="contact-us.html" class="nav-link">Contact Us</a></li>
+            <li><a href="get-a-quote.html" class="nav-quote-btn">Get a Quote</a></li>
+        </ul>
+    </nav>
+
+    <button class="menu-btn" onclick="toggleDrawer()">☰</button>
+</header>
+
+<div class="drawer-overlay" id="overlay" onclick="toggleDrawer()"></div>
+<div class="mobile-drawer" id="drawer">
+    <div class="drawer-header">
+        <span style="font-weight:800; font-size:18px;">MENU</span>
+        <button onclick="toggleDrawer()"
+            style="background:none; border:none; color:white; font-size:35px;">&times;</button>
+    </div>
+    <div class="drawer-content">
+        <ul class="drawer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about-us.html">About Us</a></li>
+            <li>
+                <button onclick="toggleMobDrop()">Our Products <span id="plus">+</span></button>
+                <ul class="mob-dropdown" id="mobDrop">
+                    <li><a href="paper-edge-protector.html">Paper Edge Protector</a></li>
+                    <li><a href="wooden-pallets.html">Wooden Pallets</a></li>
+                    <li><a href="wooden-box-crate.html">Wooden Box / Crate</a></li>
+                    <li><a href="paper-core-pipe.html">Paper Core Pipe</a></li>
+                    <li><a href="cardboard-tray.html">Cardboard Tray</a></li>
+                </ul>
+            </li>
+            <li><a href="blogs.html">Blogs</a></li>
+            <li><a href="contact-us.html">Contact Us</a></li>
+            <li style="border:none; margin-top:20px;">
+                <a href="get-a-quote.html" class="nav-quote-btn" style="text-align:center; width:100%;">Get a Quote</a>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    const header = document.getElementById('mainHeader');
+    const topBar = document.getElementById('topBar');
+    const drawer = document.getElementById('drawer');
+    const overlay = document.getElementById('overlay');
+
+    // Smooth Scroll Effect
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 40) {
+            header.classList.add('scrolled');
+            if (window.innerWidth > 1024) {
+                topBar.style.marginTop = "-40px";
+                topBar.style.opacity = "0";
+            }
+        } else {
+            header.classList.remove('scrolled');
+            topBar.style.marginTop = "0";
+            topBar.style.opacity = "1";
+        }
+    });
+
+    // Mobile Drawer Toggle
+    function toggleDrawer() {
+        drawer.classList.toggle('active');
+        overlay.classList.toggle('active');
+        document.body.style.overflow = drawer.classList.contains('active') ? 'hidden' : '';
+    }
+
+    // Mobile Dropdown Toggle
+    function toggleMobDrop() {
+        const drop = document.getElementById('mobDrop');
+        const plus = document.getElementById('plus');
+        drop.classList.toggle('show');
+        plus.textContent = drop.classList.contains('show') ? '-' : '+';
+    }
+</script>
